@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bags On Rent — Admin Dashboard (Phase 12)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --color-primary-900:#0f2f8f; --color-primary-700:#1d4ed8; --color-primary-600:#2563EB; --color-primary-500:#3b82f6; --color-primary-100:#dbe7fe; --color-primary-50:#eef3ff;
+    --color-secondary-500:#F97316; --color-secondary-600:#ea6a11; --color-secondary-50:#fff3e8;
+    --color-bg:#F8FAFC; --color-surface:#ffffff;
+    --color-ink-900:#0b1220; --color-ink-700:#334155; --color-ink-500:#64748b; --color-ink-300:#cbd5e1; --color-ink-100:#e6ebf1;
+    --color-success:#16a34a; --color-success-bg:#e9f9ef; --color-warning:#eab308; --color-warning-bg:#fef9e6; --color-error:#dc2626; --color-error-bg:#fdecec;
+    --gradient-blue: linear-gradient(135deg, #2563EB 0%, #60a5fa 100%);
+    --font-display:'Manrope', sans-serif; --font-body:'Inter', sans-serif; --font-mono:'IBM Plex Mono', monospace;
+    --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px;
+    --radius-sm:8px; --radius-md:12px; --radius-lg:16px; --radius-xl:20px; --radius-full:999px;
+    --shadow-xs: 0 1px 2px rgba(15,23,42,0.04); --shadow-sm: 0 2px 8px rgba(15,23,42,0.06); --shadow-md: 0 8px 24px rgba(15,23,42,0.08);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--color-bg); color:var(--color-ink-900); font-family:var(--font-body); -webkit-font-smoothing:antialiased; font-size:14px;}
+  img{max-width:100%; display:block;}
+
+  .admin-shell{display:grid; grid-template-columns:240px 1fr; min-height:100vh;}
+
+  /* SIDEBAR */
+  .admin-sidebar{background:var(--color-ink-900); color:var(--color-ink-300); padding:var(--space-6) var(--space-4); position:sticky; top:0; height:100vh;}
+  .admin-logo{font-family:var(--font-display); font-weight:800; font-size:16px; color:#fff; margin-bottom:var(--space-8); padding:0 8px;}
+  .admin-logo span{color:var(--color-secondary-500);}
+  .admin-nav{list-style:none; margin:0; padding:0;}
+  .admin-nav .group-label{font-family:var(--font-mono); font-size:9.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--color-ink-500); padding:14px 10px 6px;}
+  .admin-nav li{padding:10px 12px; border-radius:var(--radius-md); font-family:var(--font-display); font-size:13px; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:10px; margin-bottom:2px;}
+  .admin-nav li.is-active{background:var(--color-primary-600); color:#fff;}
+  .admin-nav li:not(.is-active):hover{background:rgba(255,255,255,0.06); color:#fff;}
+
+  /* MAIN */
+  .admin-main{padding:var(--space-6) var(--space-8);}
+  .admin-topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-8);}
+  .admin-topbar h1{font-family:var(--font-display); font-weight:800; font-size:22px; margin:0;}
+  .admin-topbar-right{display:flex; align-items:center; gap:var(--space-4);}
+  .search-mini{font-family:var(--font-body); font-size:13px; padding:9px 14px; border-radius:var(--radius-full); border:1.5px solid var(--color-ink-100); width:220px; background:#fff;}
+  .notif-bell{width:38px; height:38px; border-radius:50%; background:#fff; border:1px solid var(--color-ink-100); display:flex; align-items:center; justify-content:center; position:relative; cursor:pointer;}
+  .notif-bell::after{content:''; position:absolute; top:8px; right:9px; width:7px; height:7px; border-radius:50%; background:var(--color-secondary-500);}
+  .admin-avatar{width:38px; height:38px; border-radius:50%; overflow:hidden;}
+  .admin-avatar img{width:100%; height:100%; object-fit:cover;}
+
+  /* KPI CARDS */
+  .kpi-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:var(--space-4); margin-bottom:var(--space-8);}
+  .kpi-card{background:var(--color-surface); border-radius:var(--radius-lg); border:1px solid var(--color-ink-100); padding:var(--space-4); box-shadow:var(--shadow-sm);}
+  .kpi-label{font-family:var(--font-mono); font-size:10px; color:var(--color-ink-500); text-transform:uppercase; letter-spacing:0.05em; display:flex; justify-content:space-between;}
+  .kpi-value{font-family:var(--font-display); font-weight:800; font-size:24px; margin:8px 0 4px;}
+  .kpi-delta{font-family:var(--font-mono); font-size:11px; font-weight:600;}
+  .kpi-delta.up{color:var(--color-success);}
+  .kpi-delta.down{color:var(--color-error);}
+
+  .grid-2{display:grid; grid-template-columns:1.6fr 1fr; gap:var(--space-6); margin-bottom:var(--space-6);}
+  .panel{background:var(--color-surface); border-radius:var(--radius-lg); border:1px solid var(--color-ink-100); padding:var(--space-6); box-shadow:var(--shadow-sm);}
+  .panel h3{font-family:var(--font-display); font-size:15px; margin:0 0 var(--space-4); display:flex; justify-content:space-between; align-items:center;}
+  .link-more{font-family:var(--font-mono); font-size:10.5px; color:var(--color-primary-600); font-weight:600; cursor:pointer;}
+
+  /* REVENUE CHART (bars) */
+  .chart-bars{display:flex; align-items:flex-end; gap:10px; height:160px; padding-top:10px;}
+  .chart-bars .bar-col{flex:1; display:flex; flex-direction:column; align-items:center; gap:6px;}
+  .bar{width:100%; border-radius:6px 6px 0 0; background:var(--gradient-blue);}
+  .bar-label{font-family:var(--font-mono); font-size:9.5px; color:var(--color-ink-500);}
+
+  /* DONUT-ish inventory breakdown (as segmented bar) */
+  .seg-bar{height:14px; border-radius:var(--radius-full); overflow:hidden; display:flex; margin-bottom:var(--space-4);}
+  .seg{height:100%;}
+  .legend-row{display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11px; color:var(--color-ink-700); padding:5px 0;}
+  .legend-dot{width:8px; height:8px; border-radius:2px; display:inline-block; margin-right:6px;}
+
+  /* TABLE */
+  table{width:100%; border-collapse:collapse; font-size:12.5px;}
+  th{text-align:left; font-family:var(--font-mono); font-size:10px; text-transform:uppercase; letter-spacing:0.05em; color:var(--color-ink-500); padding:8px 10px; border-bottom:1px solid var(--color-ink-100);}
+  td{padding:10px; border-bottom:1px solid var(--color-ink-100); font-family:var(--font-body); color:var(--color-ink-700);}
+  td.mono{font-family:var(--font-mono);}
+  .status-pill{font-family:var(--font-mono); font-size:10px; font-weight:700; padding:4px 10px; border-radius:var(--radius-full); display:inline-block;}
+  .status-pill.paid{background:var(--color-success-bg); color:var(--color-success);}
+  .status-pill.pending{background:var(--color-warning-bg); color:var(--color-warning);}
+  .status-pill.overdue{background:var(--color-error-bg); color:var(--color-error);}
+  .cust-cell{display:flex; align-items:center; gap:8px;}
+  .cust-cell img{width:26px; height:26px; border-radius:50%; object-fit:cover;}
+
+  .bottom-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:var(--space-6);}
+  .mini-list-item{display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--color-ink-100); font-size:12.5px;}
+  .mini-list-item:last-child{border-bottom:none;}
+  .mini-list-item .name{font-weight:600;}
+  .mini-list-item .val{font-family:var(--font-mono); color:var(--color-ink-500);}
+
+  @media (max-width: 1000px){ .admin-shell{grid-template-columns:1fr;} .admin-sidebar{display:none;} .kpi-grid{grid-template-columns:repeat(2,1fr);} .grid-2, .bottom-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<div class="admin-shell">
+  <aside class="admin-sidebar">
+    <div class="admin-logo">Bags<span>On</span>Rent <span style="color:var(--color-ink-500); font-size:10px; font-weight:500;">Admin</span></div>
+    <ul class="admin-nav">
+      <li class="is-active">📊 Analytics</li>
+      <li>🧾 Orders</li>
+      <li>📅 Rentals &amp; Booking Calendar</li>
+      <li>📦 Inventory</li>
+      <li>👥 Customers</li>
+      <li>⭐ Reviews</li>
+      <div class="group-label">Catalog</div>
+      <li>🛍 Products</li>
+      <li>🎨 Designers</li>
+      <li>🏷 Coupons</li>
+      <div class="group-label">System</div>
+      <li>📈 Reports</li>
+      <li>🔔 Notifications</li>
+      <li>💬 Support</li>
+      <li>⚙ Settings</li>
+    </ul>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <h1>Analytics Overview</h1>
+      <div class="admin-topbar-right">
+        <input class="search-mini" placeholder="Search orders, customers…">
+        <div class="notif-bell">🔔</div>
+        <div class="admin-avatar"><img src="https://picsum.photos/id/91/100/100"></div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">Revenue (MTD)</div><div class="kpi-value">₹18.4L</div><div class="kpi-delta up">▲ 12.4% vs last month</div></div>
+      <div class="kpi-card"><div class="kpi-label">Active Rentals</div><div class="kpi-value">342</div><div class="kpi-delta up">▲ 6.1%</div></div>
+      <div class="kpi-card"><div class="kpi-label">New Orders (Today)</div><div class="kpi-value">58</div><div class="kpi-delta down">▼ 3.2%</div></div>
+      <div class="kpi-card"><div class="kpi-label">Overdue Returns</div><div class="kpi-value">7</div><div class="kpi-delta down">▲ 2 since yesterday</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Revenue — Last 7 Days <span class="link-more">Export →</span></h3>
+        <div class="chart-bars">
+          <div class="bar-col"><div class="bar" style="height:60%"></div><span class="bar-label">Mon</span></div>
+          <div class="bar-col"><div class="bar" style="height:75%"></div><span class="bar-label">Tue</span></div>
+          <div class="bar-col"><div class="bar" style="height:52%"></div><span class="bar-label">Wed</span></div>
+          <div class="bar-col"><div class="bar" style="height:88%"></div><span class="bar-label">Thu</span></div>
+          <div class="bar-col"><div class="bar" style="height:66%"></div><span class="bar-label">Fri</span></div>
+          <div class="bar-col"><div class="bar" style="height:100%; background:var(--color-secondary-500);"></div><span class="bar-label">Sat</span></div>
+          <div class="bar-col"><div class="bar" style="height:80%"></div><span class="bar-label">Sun</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Inventory by Category</h3>
+        <div class="seg-bar">
+          <div class="seg" style="width:38%; background:var(--color-primary-600);"></div>
+          <div class="seg" style="width:27%; background:var(--color-secondary-500);"></div>
+          <div class="seg" style="width:22%; background:var(--color-primary-300, #60a5fa);"></div>
+          <div class="seg" style="width:13%; background:var(--color-ink-300);"></div>
+        </div>
+        <div class="legend-row"><span><span class="legend-dot" style="background:var(--color-primary-600);"></span>Women's Bags</span><span>38%</span></div>
+        <div class="legend-row"><span><span class="legend-dot" style="background:var(--color-secondary-500);"></span>Travel Collection</span><span>27%</span></div>
+        <div class="legend-row"><span><span class="legend-dot" style="background:#60a5fa;"></span>Men's Bags</span><span>22%</span></div>
+        <div class="legend-row"><span><span class="legend-dot" style="background:var(--color-ink-300);"></span>Accessories</span><span>13%</span></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:var(--space-6);">
+      <h3>Recent Orders <span class="link-more">View all →</span></h3>
+      <table>
+        <thead><tr><th>Order</th><th>Customer</th><th>Item</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">#BOR-84213</td><td><span class="cust-cell"><img src="https://picsum.photos/id/64/60/60">Ananya R.</span></td><td>Quilted Chain Crossbody</td><td class="mono">₹1,647</td><td><span class="status-pill paid">Paid</span></td><td class="mono">4 Nov</td></tr>
+          <tr><td class="mono">#BOR-84190</td><td><span class="cust-cell"><img src="https://picsum.photos/id/65/60/60">Rohan K.</span></td><td>Hardshell Cabin Suitcase</td><td class="mono">₹1,347</td><td><span class="status-pill pending">Preparing</span></td><td class="mono">12 Nov</td></tr>
+          <tr><td class="mono">#BOR-84175</td><td><span class="cust-cell"><img src="https://picsum.photos/id/91/60/60">Meera D.</span></td><td>Structured Satchel</td><td class="mono">₹2,097</td><td><span class="status-pill overdue">Overdue</span></td><td class="mono">28 Oct</td></tr>
+          <tr><td class="mono">#BOR-84160</td><td><span class="cust-cell"><img src="https://images.pexels.com/photos/14806252/pexels-photo-14806252.jpeg?auto=compress&cs=tinysrgb&w=800">Vikram S.</span></td><td>Alpha Cabin Bag</td><td class="mono">₹4,495</td><td><span class="status-pill paid">Paid</span></td><td class="mono">26 Oct</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bottom-grid">
+      <div class="panel">
+        <h3>Top Designers</h3>
+        <div class="mini-list-item"><span class="name">Prada</span><span class="val">₹4.2L</span></div>
+        <div class="mini-list-item"><span class="name">Coach</span><span class="val">₹3.1L</span></div>
+        <div class="mini-list-item"><span class="name">Tumi</span><span class="val">₹2.8L</span></div>
+        <div class="mini-list-item"><span class="name">Fossil</span><span class="val">₹1.9L</span></div>
+      </div>
+      <div class="panel">
+        <h3>Coupon Performance</h3>
+        <div class="mini-list-item"><span class="name">WELCOME10</span><span class="val">412 uses</span></div>
+        <div class="mini-list-item"><span class="name">FESTIVE20</span><span class="val">298 uses</span></div>
+        <div class="mini-list-item"><span class="name">REFER50</span><span class="val">140 uses</span></div>
+      </div>
+      <div class="panel">
+        <h3>Support Tickets</h3>
+        <div class="mini-list-item"><span class="name">Open</span><span class="val">14</span></div>
+        <div class="mini-list-item"><span class="name">In Progress</span><span class="val">6</span></div>
+        <div class="mini-list-item"><span class="name">Resolved (7d)</span><span class="val">82</span></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

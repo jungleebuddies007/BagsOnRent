@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bags On Rent — Design Foundations (Phase 1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* ===== COLOR TOKENS ===== */
+    --color-primary-900:#0f2f8f;
+    --color-primary-700:#1d4ed8;
+    --color-primary-600:#2563EB;   /* Royal Blue — brand primary */
+    --color-primary-500:#3b82f6;
+    --color-primary-100:#dbe7fe;
+    --color-primary-50:#eef3ff;
+
+    --color-secondary-700:#c2570c;
+    --color-secondary-600:#ea6a11;
+    --color-secondary-500:#F97316;  /* Premium Orange — brand secondary */
+    --color-secondary-100:#ffe3cc;
+    --color-secondary-50:#fff3e8;
+
+    --color-bg:#F8FAFC;
+    --color-bg-alt:#ffffff;
+    --color-surface:#ffffff;
+
+    --color-ink-900:#0b1220;
+    --color-ink-700:#334155;
+    --color-ink-500:#64748b;
+    --color-ink-300:#cbd5e1;
+    --color-ink-100:#e6ebf1;
+
+    --color-success:#16a34a;
+    --color-warning:#eab308;
+    --color-error:#dc2626;
+
+    --gradient-blue: linear-gradient(135deg, #2563EB 0%, #60a5fa 100%);
+    --gradient-orange: linear-gradient(135deg, #F97316 0%, #fbbf6b 100%);
+    --gradient-hero: linear-gradient(135deg, rgba(37,99,235,0.92) 0%, rgba(249,115,22,0.85) 100%);
+
+    /* ===== TYPOGRAPHY TOKENS ===== */
+    --font-display:'Manrope', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace; /* used for prices, dates, rental durations */
+
+    /* ===== SPACING TOKENS (8pt grid) ===== */
+    --space-1:4px;
+    --space-2:8px;
+    --space-3:12px;
+    --space-4:16px;
+    --space-6:24px;
+    --space-8:32px;
+    --space-12:48px;
+    --space-16:64px;
+    --space-24:96px;
+
+    /* ===== RADIUS TOKENS ===== */
+    --radius-sm:8px;
+    --radius-md:12px;
+    --radius-lg:16px;
+    --radius-xl:20px;
+    --radius-2xl:24px;
+    --radius-full:999px;
+
+    /* ===== ELEVATION TOKENS ===== */
+    --shadow-xs: 0 1px 2px rgba(15,23,42,0.04);
+    --shadow-sm: 0 2px 8px rgba(15,23,42,0.06);
+    --shadow-md: 0 8px 24px rgba(15,23,42,0.08);
+    --shadow-lg: 0 16px 40px rgba(15,23,42,0.10);
+    --shadow-xl: 0 24px 64px rgba(15,23,42,0.14);
+    --shadow-primary-glow: 0 12px 32px rgba(37,99,235,0.22);
+    --shadow-secondary-glow: 0 12px 32px rgba(249,115,22,0.22);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--color-bg);
+    color:var(--color-ink-900);
+    font-family:var(--font-body);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{max-width:1180px; margin:0 auto; padding:var(--space-16) var(--space-6) var(--space-24);}
+
+  .masthead{margin-bottom:var(--space-24);}
+  .eyebrow{
+    font-family:var(--font-mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--color-secondary-600); font-weight:600; margin-bottom:var(--space-3);
+  }
+  h1{
+    font-family:var(--font-display); font-weight:800; font-size:clamp(32px,5vw,52px);
+    line-height:1.05; letter-spacing:-0.02em; margin:0 0 var(--space-4);
+  }
+  .lede{font-size:17px; color:var(--color-ink-700); max-width:640px; line-height:1.6; margin:0 0 var(--space-8);}
+  .tagline{
+    display:inline-flex; align-items:center; gap:8px; font-family:var(--font-display); font-weight:700;
+    padding:10px 20px 10px 16px; border-radius:var(--radius-full); background:var(--gradient-hero); color:white;
+    font-size:14px; box-shadow:var(--shadow-primary-glow); position:relative;
+  }
+  .tagline::before{content:''; width:8px; height:8px; border-radius:50%; background:white; opacity:0.85;}
+
+  section{margin-bottom:var(--space-24);}
+  .section-head{display:flex; align-items:baseline; gap:var(--space-4); margin-bottom:var(--space-8); border-bottom:1px solid var(--color-ink-100); padding-bottom:var(--space-4);}
+  .section-num{font-family:var(--font-mono); color:var(--color-primary-600); font-weight:600; font-size:13px;}
+  h2{font-family:var(--font-display); font-size:24px; font-weight:700; margin:0; letter-spacing:-0.01em;}
+  .section-desc{color:var(--color-ink-500); font-size:14px; margin:0 0 var(--space-6);}
+
+  /* ===== TAG / LUGGAGE-TAG SIGNATURE MOTIF ===== */
+  .tag{
+    position:relative; display:inline-flex; align-items:center; gap:6px;
+    background:var(--color-surface); border:1px solid var(--color-ink-100); border-radius:var(--radius-md) var(--radius-sm) var(--radius-sm) var(--radius-md);
+    padding:6px 14px 6px 22px; font-family:var(--font-mono); font-size:12px; font-weight:600; color:var(--color-ink-700);
+    box-shadow:var(--shadow-xs);
+  }
+  .tag::before{
+    content:''; position:absolute; left:9px; top:50%; transform:translateY(-50%);
+    width:6px; height:6px; border-radius:50%; background:var(--color-bg); border:1px solid var(--color-ink-300);
+  }
+  .tag.tag-blue{color:var(--color-primary-700); border-color:var(--color-primary-100); background:var(--color-primary-50);}
+  .tag.tag-blue::before{background:var(--color-primary-50); border-color:var(--color-primary-500);}
+  .tag.tag-orange{color:var(--color-secondary-700); border-color:var(--color-secondary-100); background:var(--color-secondary-50);}
+  .tag.tag-orange::before{background:var(--color-secondary-50); border-color:var(--color-secondary-500);}
+
+  /* Color grid */
+  .color-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:var(--space-4);}
+  .swatch{border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-sm); background:var(--color-surface); border:1px solid var(--color-ink-100);}
+  .swatch-fill{height:76px;}
+  .swatch-meta{padding:var(--space-3) var(--space-4);}
+  .swatch-name{font-family:var(--font-display); font-weight:700; font-size:13px;}
+  .swatch-hex{font-family:var(--font-mono); font-size:11px; color:var(--color-ink-500); margin-top:2px;}
+
+  /* Typography */
+  .type-row{display:flex; align-items:baseline; gap:var(--space-6); padding:var(--space-4) 0; border-bottom:1px dashed var(--color-ink-100);}
+  .type-row:last-child{border-bottom:none;}
+  .type-label{width:150px; flex-shrink:0; font-family:var(--font-mono); font-size:11px; color:var(--color-ink-500); text-transform:uppercase; letter-spacing:0.06em;}
+  .t-display{font-family:var(--font-display); font-weight:800; font-size:44px; letter-spacing:-0.02em;}
+  .t-h1{font-family:var(--font-display); font-weight:700; font-size:32px; letter-spacing:-0.01em;}
+  .t-h2{font-family:var(--font-display); font-weight:700; font-size:24px;}
+  .t-h3{font-family:var(--font-display); font-weight:600; font-size:19px;}
+  .t-body{font-family:var(--font-body); font-size:16px; color:var(--color-ink-700);}
+  .t-small{font-family:var(--font-body); font-size:13px; color:var(--color-ink-500);}
+  .t-mono{font-family:var(--font-mono); font-size:15px; font-weight:600; color:var(--color-primary-700);}
+
+  /* Spacing */
+  .space-row{display:flex; align-items:center; gap:var(--space-4); padding:10px 0;}
+  .space-label{width:70px; font-family:var(--font-mono); font-size:12px; color:var(--color-ink-500); flex-shrink:0;}
+  .space-bar{height:14px; background:var(--gradient-blue); border-radius:4px;}
+  .space-val{font-family:var(--font-mono); font-size:12px; color:var(--color-ink-700);}
+
+  /* Radius */
+  .radius-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:var(--space-6);}
+  .radius-card{text-align:center;}
+  .radius-box{width:100%; height:80px; background:var(--color-primary-600); margin-bottom:var(--space-3);}
+  .radius-name{font-family:var(--font-mono); font-size:12px; color:var(--color-ink-700); font-weight:600;}
+
+  /* Elevation */
+  .elev-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:var(--space-8);}
+  .elev-card{background:var(--color-surface); border-radius:var(--radius-lg); height:100px; display:flex; align-items:flex-end; padding:var(--space-4); font-family:var(--font-mono); font-size:12px; color:var(--color-ink-500); font-weight:600;}
+
+  /* Component preview: buttons */
+  .row{display:flex; flex-wrap:wrap; gap:var(--space-4); align-items:center;}
+  .btn{
+    font-family:var(--font-display); font-weight:700; font-size:14px; border:none; cursor:pointer;
+    border-radius:var(--radius-full); padding:13px 26px; display:inline-flex; align-items:center; gap:8px;
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--color-primary-600); color:white; box-shadow:var(--shadow-primary-glow);}
+  .btn-primary:hover{background:var(--color-primary-700);}
+  .btn-secondary{background:transparent; color:var(--color-primary-700); border:1.5px solid var(--color-primary-600);}
+  .btn-secondary:hover{background:var(--color-primary-50);}
+  .btn-orange{background:var(--color-secondary-500); color:white; box-shadow:var(--shadow-secondary-glow);}
+  .btn-orange:hover{background:var(--color-secondary-600);}
+  .btn-disabled{background:var(--color-ink-100); color:var(--color-ink-300); cursor:not-allowed;}
+  .btn-ghost{background:transparent; color:var(--color-ink-700); border:1.5px solid var(--color-ink-300);}
+
+  /* Component preview: product card teaser */
+  .card-demo{
+    background:var(--color-surface); border-radius:var(--radius-xl); box-shadow:var(--shadow-md);
+    padding:var(--space-6); max-width:280px; border:1px solid var(--color-ink-100);
+  }
+  .card-img{height:150px; border-radius:var(--radius-lg); background:var(--gradient-blue); margin-bottom:var(--space-4); position:relative; overflow:hidden;}
+  .card-img::after{content:'IMG PLACEHOLDER'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:11px; color:rgba(255,255,255,0.8); letter-spacing:0.05em;}
+  .card-designer{font-family:var(--font-mono); font-size:11px; color:var(--color-ink-500); text-transform:uppercase; letter-spacing:0.06em;}
+  .card-title{font-family:var(--font-display); font-weight:700; font-size:16px; margin:4px 0 10px;}
+  .price-row{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:var(--space-4);}
+  .price-market{font-family:var(--font-mono); font-size:11px; color:var(--color-ink-500); text-decoration:line-through;}
+  .price-rent{font-family:var(--font-mono); font-size:18px; font-weight:700; color:var(--color-primary-700);}
+  .price-rent span{font-size:11px; color:var(--color-ink-500); font-weight:500;}
+
+  footer{border-top:1px solid var(--color-ink-100); padding-top:var(--space-8); color:var(--color-ink-500); font-size:13px; font-family:var(--font-mono);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="eyebrow">Bags On Rent · Design System · Phase 1 of 5</div>
+    <h1>Foundations</h1>
+    <p class="lede">Color, typography, spacing, radius, and elevation tokens for the premium bag &amp; travel gear rental platform. Every screen in later phases is built from these values — nothing hardcoded.</p>
+    <div class="tagline">"Rent the Look. Own the Experience."</div>
+  </div>
+
+  <section id="color">
+    <div class="section-head"><span class="section-num">01</span><h2>Color</h2></div>
+    <p class="section-desc">Royal Blue carries trust and navigation; Premium Orange is reserved for urgency, CTAs, and highlights — never both at full saturation in one component.</p>
+    <div class="color-grid">
+      <div class="swatch"><div class="swatch-fill" style="background:var(--color-primary-600)"></div><div class="swatch-meta"><div class="swatch-name">Primary / 600</div><div class="swatch-hex">#2563EB</div></div></div>
+      <div class="swatch"><div class="swatch-fill" style="background:var(--color-primary-700)"></div><div class="swatch-meta"><div class="swatch-name">Primary / 700</div><div class="swatch-hex">#1D4ED8</div></div></div>
+      <div class="swatch"><div class="swatch-fill" style="background:var(--color-primary-100)"></div><div class="swatch-meta"><div class="swatch-name">Primary / 100</div><div class="swatch-hex">#DBE7FE</div></div></div>
+      <div class="swatch"><div class="swatch-fill" style="background:var(--color-secondary-500)"></div><div class="swatch-meta"><div class="swatch-name">Secondary / 500</div><div class="swatch-hex">#F97316</div></div></div>
+      <div class="swatch"><div class="swatch-fill" style="background:var(--color-secondary-600)"></div><div class="swatch-meta"><div class="swatch-name">Secondary / 600</div><div class="swatch-hex">#EA6A11</div></div></div>
+      <div class="swatch"><div class="swatch-fill" style="background:var(--color-secondary-100)"></div><div class="swatch-meta"><div class="swatch-name">Secondary / 100</div><div class="swatch-hex">#FFE3CC</div></div></div>
+      <div class="swatch"><div class="swatch-fill" style="background:var(--color-bg)"></div><div class="swatch-meta"><div class="swatch-name">Background</div><div class="swatch-hex">#F8FAFC</div></div></div>
+      <div class="swatch"><div class="swatch-fill" style="background:var(--color-surface); border-bottom:1px solid var(--color-ink-100)"></div><div class="swatch-meta"><div class="swatch-name">Surface</div><div class="swatch-hex">#FFFFFF</div></div></div>
+      <div class="swatch"><div class="swatch-fill" style="background:var(--color-ink-900)"></div><div class="swatch-meta"><div class="swatch-name">Ink / 900</div><div class="swatch-hex">#0B1220</div></div></div>
+      <div class="swatch"><div class="swatch-fill" style="background:var(--color-ink-700)"></div><div class="swatch-meta"><div class="swatch-name">Ink / 700</div><div class="swatch-hex">#334155</div></div></div>
+      <div class="swatch"><div class="swatch-fill" style="background:var(--color-ink-500)"></div><div class="swatch-meta"><div class="swatch-name">Ink / 500</div><div class="swatch-hex">#64748B</div></div></div>
+      <div class="swatch"><div class="swatch-fill" style="background:var(--color-ink-100)"></div><div class="swatch-meta"><div class="swatch-name">Ink / 100</div><div class="swatch-hex">#E6EBF1</div></div></div>
+      <div class="swatch"><div class="swatch-fill" style="background:var(--color-success)"></div><div class="swatch-meta"><div class="swatch-name">Success</div><div class="swatch-hex">#16A34A</div></div></div>
+      <div class="swatch"><div class="swatch-fill" style="background:var(--color-warning)"></div><div class="swatch-meta"><div class="swatch-name">Warning</div><div class="swatch-hex">#EAB308</div></div></div>
+      <div class="swatch"><div class="swatch-fill" style="background:var(--color-error)"></div><div class="swatch-meta"><div class="swatch-name">Error</div><div class="swatch-hex">#DC2626</div></div></div>
+      <div class="swatch"><div class="swatch-fill" style="background:var(--gradient-hero)"></div><div class="swatch-meta"><div class="swatch-name">Hero Gradient</div><div class="swatch-hex">Blue → Orange</div></div></div>
+    </div>
+  </section>
+
+  <section id="type">
+    <div class="section-head"><span class="section-num">02</span><h2>Typography</h2></div>
+    <p class="section-desc">Manrope (display) carries brand personality on headlines and buttons. Inter (body) stays neutral and highly legible for descriptions and UI copy. IBM Plex Mono is reserved for anything numeric — prices, dates, order IDs, durations — so a rental amount always reads as data, never as prose.</p>
+    <div class="type-row"><span class="type-label">Display / 44</span><span class="t-display">Rent the Look</span></div>
+    <div class="type-row"><span class="type-label">H1 / 32</span><span class="t-h1">Designer Handbags</span></div>
+    <div class="type-row"><span class="type-label">H2 / 24</span><span class="t-h2">Trending This Week</span></div>
+    <div class="type-row"><span class="type-label">H3 / 19</span><span class="t-h3">Delivery &amp; Returns</span></div>
+    <div class="type-row"><span class="type-label">Body / 16</span><span class="t-body">Premium handbags, backpacks, and travel luggage — without the commitment of ownership.</span></div>
+    <div class="type-row"><span class="type-label">Small / 13</span><span class="t-small">Free pickup within city limits · Insurance included</span></div>
+    <div class="type-row"><span class="type-label">Mono / Data</span><span class="t-mono">₹799/day · 3–5 Nov · Deposit ₹5,000</span></div>
+  </section>
+
+  <section id="spacing">
+    <div class="section-head"><span class="section-num">03</span><h2>Spacing — 8pt Grid</h2></div>
+    <p class="section-desc">All padding, gaps, and margins are multiples of 4px, snapping to 8px at the component level.</p>
+    <div class="space-row"><span class="space-label">space-1</span><div class="space-bar" style="width:4px"></div><span class="space-val">4px</span></div>
+    <div class="space-row"><span class="space-label">space-2</span><div class="space-bar" style="width:8px"></div><span class="space-val">8px</span></div>
+    <div class="space-row"><span class="space-label">space-3</span><div class="space-bar" style="width:12px"></div><span class="space-val">12px</span></div>
+    <div class="space-row"><span class="space-label">space-4</span><div class="space-bar" style="width:16px"></div><span class="space-val">16px</span></div>
+    <div class="space-row"><span class="space-label">space-6</span><div class="space-bar" style="width:24px"></div><span class="space-val">24px</span></div>
+    <div class="space-row"><span class="space-label">space-8</span><div class="space-bar" style="width:32px"></div><span class="space-val">32px</span></div>
+    <div class="space-row"><span class="space-label">space-12</span><div class="space-bar" style="width:48px"></div><span class="space-val">48px</span></div>
+    <div class="space-row"><span class="space-label">space-16</span><div class="space-bar" style="width:64px"></div><span class="space-val">64px</span></div>
+    <div class="space-row"><span class="space-label">space-24</span><div class="space-bar" style="width:96px"></div><span class="space-val">96px</span></div>
+  </section>
+
+  <section id="radius">
+    <div class="section-head"><span class="section-num">04</span><h2>Radius</h2></div>
+    <p class="section-desc">Cards sit at 16–20px for the "soft luxury" feel; pills and tags are fully rounded, referencing a luggage-tag silhouette rather than a generic chip.</p>
+    <div class="radius-grid">
+      <div class="radius-card"><div class="radius-box" style="border-radius:var(--radius-sm)"></div><div class="radius-name">sm · 8px</div></div>
+      <div class="radius-card"><div class="radius-box" style="border-radius:var(--radius-md)"></div><div class="radius-name">md · 12px</div></div>
+      <div class="radius-card"><div class="radius-box" style="border-radius:var(--radius-lg)"></div><div class="radius-name">lg · 16px</div></div>
+      <div class="radius-card"><div class="radius-box" style="border-radius:var(--radius-xl)"></div><div class="radius-name">xl · 20px</div></div>
+      <div class="radius-card"><div class="radius-box" style="border-radius:var(--radius-2xl)"></div><div class="radius-name">2xl · 24px</div></div>
+      <div class="radius-card"><div class="radius-box" style="border-radius:var(--radius-full)"></div><div class="radius-name">full · pill</div></div>
+    </div>
+  </section>
+
+  <section id="elevation">
+    <div class="section-head"><span class="section-num">05</span><h2>Elevation</h2></div>
+    <p class="section-desc">Shadows stay soft and low-contrast (never harsh drop-shadows) to keep the premium, airy feel. Glow variants are used sparingly on primary CTAs only.</p>
+    <div class="elev-grid">
+      <div class="elev-card" style="box-shadow:var(--shadow-xs)">shadow-xs</div>
+      <div class="elev-card" style="box-shadow:var(--shadow-sm)">shadow-sm</div>
+      <div class="elev-card" style="box-shadow:var(--shadow-md)">shadow-md</div>
+      <div class="elev-card" style="box-shadow:var(--shadow-lg)">shadow-lg</div>
+      <div class="elev-card" style="box-shadow:var(--shadow-xl)">shadow-xl</div>
+      <div class="elev-card" style="box-shadow:var(--shadow-primary-glow)">primary-glow</div>
+    </div>
+  </section>
+
+  <section id="signature">
+    <div class="section-head"><span class="section-num">06</span><h2>Signature Motif — the Tag</h2></div>
+    <p class="section-desc">A luggage-tag notch (a small punched hole at the left edge) marks anything identifying or metadata-like: availability badges, designer tags, order IDs. It's the one recurring detail that says "travel" without leaning on a suitcase icon.</p>
+    <div class="row">
+      <span class="tag tag-blue">● Available Now</span>
+      <span class="tag tag-orange">3 rentals left</span>
+      <span class="tag">Prada · Saffiano</span>
+      <span class="tag">ORD-84213</span>
+    </div>
+  </section>
+
+  <section id="preview">
+    <div class="section-head"><span class="section-num">07</span><h2>Quick Preview — Buttons &amp; Product Card</h2></div>
+    <p class="section-desc">A first look at tokens in use. Full component variants (hover, active, disabled, error) ship in Phase 2.</p>
+    <div class="row" style="margin-bottom:var(--space-8)">
+      <button class="btn btn-primary">Rent Now →</button>
+      <button class="btn btn-secondary">Explore Collection</button>
+      <button class="btn btn-orange">Add to Bag</button>
+      <button class="btn btn-ghost">Save for Later</button>
+      <button class="btn btn-disabled">Sold Out</button>
+    </div>
+    <div class="card-demo">
+      <div class="card-img"></div>
+      <div class="card-designer">Prada</div>
+      <div class="card-title">Saffiano Tote Bag</div>
+      <div class="price-row">
+        <span class="price-market">₹48,000</span>
+        <span class="tag tag-blue" style="padding:4px 10px 4px 16px; font-size:10px;">Available</span>
+      </div>
+      <div class="price-rent">₹799 <span>/ day</span></div>
+      <button class="btn btn-primary" style="width:100%; justify-content:center; margin-top:12px;">Rent Now</button>
+    </div>
+  </section>
+
+  <footer>
+    bags-on-rent · design-tokens.css · v0.1 · Phase 1 of 5 — Foundations
+  </footer>
+
+</div>
+</body>
+</html>
