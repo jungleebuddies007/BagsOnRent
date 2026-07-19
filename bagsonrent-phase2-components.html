@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bags On Rent — Component Library (Phase 2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --color-primary-900:#0f2f8f; --color-primary-700:#1d4ed8; --color-primary-600:#2563EB; --color-primary-500:#3b82f6; --color-primary-100:#dbe7fe; --color-primary-50:#eef3ff;
+    --color-secondary-700:#c2570c; --color-secondary-600:#ea6a11; --color-secondary-500:#F97316; --color-secondary-100:#ffe3cc; --color-secondary-50:#fff3e8;
+    --color-bg:#F8FAFC; --color-surface:#ffffff;
+    --color-ink-900:#0b1220; --color-ink-700:#334155; --color-ink-500:#64748b; --color-ink-300:#cbd5e1; --color-ink-100:#e6ebf1;
+    --color-success:#16a34a; --color-success-bg:#e9f9ef; --color-warning:#eab308; --color-warning-bg:#fef9e6; --color-error:#dc2626; --color-error-bg:#fdecec;
+    --gradient-blue: linear-gradient(135deg, #2563EB 0%, #60a5fa 100%);
+    --gradient-hero: linear-gradient(135deg, rgba(37,99,235,0.92) 0%, rgba(249,115,22,0.85) 100%);
+    --font-display:'Manrope', sans-serif; --font-body:'Inter', sans-serif; --font-mono:'IBM Plex Mono', monospace;
+    --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px; --space-12:48px; --space-16:64px;
+    --radius-sm:8px; --radius-md:12px; --radius-lg:16px; --radius-xl:20px; --radius-2xl:24px; --radius-full:999px;
+    --shadow-xs: 0 1px 2px rgba(15,23,42,0.04); --shadow-sm: 0 2px 8px rgba(15,23,42,0.06); --shadow-md: 0 8px 24px rgba(15,23,42,0.08); --shadow-lg: 0 16px 40px rgba(15,23,42,0.10); --shadow-xl: 0 24px 64px rgba(15,23,42,0.14);
+    --shadow-primary-glow: 0 12px 32px rgba(37,99,235,0.22); --shadow-secondary-glow: 0 12px 32px rgba(249,115,22,0.22);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--color-bg); color:var(--color-ink-900); font-family:var(--font-body); -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1180px; margin:0 auto; padding:var(--space-12) var(--space-6) var(--space-16);}
+  .masthead{margin-bottom:var(--space-16);}
+  .eyebrow{font-family:var(--font-mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--color-secondary-600); font-weight:600; margin-bottom:var(--space-3);}
+  h1{font-family:var(--font-display); font-weight:800; font-size:clamp(28px,4vw,44px); line-height:1.05; letter-spacing:-0.02em; margin:0 0 var(--space-3);}
+  .lede{font-size:16px; color:var(--color-ink-700); max-width:640px; line-height:1.6; margin:0;}
+
+  section{margin-bottom:var(--space-16);}
+  .section-head{display:flex; align-items:baseline; gap:var(--space-4); margin-bottom:var(--space-6); border-bottom:1px solid var(--color-ink-100); padding-bottom:var(--space-4);}
+  .section-num{font-family:var(--font-mono); color:var(--color-primary-600); font-weight:600; font-size:13px;}
+  h2{font-family:var(--font-display); font-size:22px; font-weight:700; margin:0; letter-spacing:-0.01em;}
+  .section-desc{color:var(--color-ink-500); font-size:13.5px; margin:0 0 var(--space-6); max-width:680px;}
+  .subgrid{display:grid; gap:var(--space-4);}
+  .cols-2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+  .cols-3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+  .cols-4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));}
+  .state-card{background:var(--color-surface); border:1px solid var(--color-ink-100); border-radius:var(--radius-lg); padding:var(--space-4); text-align:center;}
+  .state-label{font-family:var(--font-mono); font-size:10.5px; color:var(--color-ink-500); text-transform:uppercase; letter-spacing:0.06em; margin-top:var(--space-3);}
+
+  /* Tag / signature motif */
+  .tag{position:relative; display:inline-flex; align-items:center; gap:6px; background:var(--color-surface); border:1px solid var(--color-ink-100); border-radius:var(--radius-md) var(--radius-sm) var(--radius-sm) var(--radius-md); padding:6px 14px 6px 22px; font-family:var(--font-mono); font-size:12px; font-weight:600; color:var(--color-ink-700); box-shadow:var(--shadow-xs);}
+  .tag::before{content:''; position:absolute; left:9px; top:50%; transform:translateY(-50%); width:6px; height:6px; border-radius:50%; background:var(--color-bg); border:1px solid var(--color-ink-300);}
+  .tag.tag-green{color:var(--color-success); border-color:#cdefdb; background:var(--color-success-bg);}
+  .tag.tag-green::before{background:var(--color-success-bg); border-color:var(--color-success);}
+  .tag.tag-orange{color:var(--color-secondary-700); border-color:var(--color-secondary-100); background:var(--color-secondary-50);}
+  .tag.tag-orange::before{background:var(--color-secondary-50); border-color:var(--color-secondary-500);}
+  .tag.tag-red{color:var(--color-error); border-color:#fad3d3; background:var(--color-error-bg);}
+  .tag.tag-red::before{background:var(--color-error-bg); border-color:var(--color-error);}
+
+  /* ===== BUTTONS ===== */
+  .btn{font-family:var(--font-display); font-weight:700; font-size:14px; border:none; cursor:pointer; border-radius:var(--radius-full); padding:12px 24px; display:inline-flex; align-items:center; gap:8px; transition:transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;}
+  .btn-primary{background:var(--color-primary-600); color:#fff; box-shadow:var(--shadow-primary-glow);}
+  .btn-primary.is-hover, .btn-primary:hover{background:var(--color-primary-700); transform:translateY(-1px);}
+  .btn-primary.is-active{background:var(--color-primary-900); box-shadow:none; transform:translateY(0);}
+  .btn-primary.is-focus{box-shadow:var(--shadow-primary-glow), 0 0 0 3px var(--color-primary-100);}
+  .btn-secondary{background:transparent; color:var(--color-primary-700); border:1.5px solid var(--color-primary-600);}
+  .btn-secondary.is-hover, .btn-secondary:hover{background:var(--color-primary-50);}
+  .btn-orange{background:var(--color-secondary-500); color:#fff; box-shadow:var(--shadow-secondary-glow);}
+  .btn-orange.is-hover, .btn-orange:hover{background:var(--color-secondary-600);}
+  .btn-ghost{background:transparent; color:var(--color-ink-700); border:1.5px solid var(--color-ink-300);}
+  .btn-disabled, .btn:disabled{background:var(--color-ink-100); color:var(--color-ink-300); cursor:not-allowed; box-shadow:none;}
+  .btn-error{background:var(--color-error); color:#fff;}
+  .btn-sm{padding:8px 16px; font-size:12.5px;}
+
+  /* ===== INPUTS ===== */
+  .field{display:flex; flex-direction:column; gap:6px;}
+  .field label{font-family:var(--font-display); font-size:12.5px; font-weight:700; color:var(--color-ink-700);}
+  .input{font-family:var(--font-body); font-size:14.5px; padding:12px 16px; border-radius:var(--radius-md); border:1.5px solid var(--color-ink-100); background:var(--color-surface); color:var(--color-ink-900); outline:none; transition:border-color 0.15s ease, box-shadow 0.15s ease;}
+  .input:focus, .input.is-focus{border-color:var(--color-primary-500); box-shadow:0 0 0 3px var(--color-primary-100);}
+  .input.is-error{border-color:var(--color-error); box-shadow:0 0 0 3px var(--color-error-bg);}
+  .input.is-disabled, .input:disabled{background:var(--color-ink-100); color:var(--color-ink-300); cursor:not-allowed;}
+  .help-text{font-size:11.5px; color:var(--color-ink-500); font-family:var(--font-mono);}
+  .help-text.is-error{color:var(--color-error);}
+  .search-input{position:relative;}
+  .search-input .input{padding-left:40px; width:100%;}
+  .search-input .icon{position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:15px; color:var(--color-ink-500);}
+  .select{appearance:none; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%2364748b'/></svg>"); background-repeat:no-repeat; background-position:right 16px center;}
+
+  /* ===== CARDS ===== */
+  .card{background:var(--color-surface); border-radius:var(--radius-xl); box-shadow:var(--shadow-md); border:1px solid var(--color-ink-100); padding:var(--space-6); transition:box-shadow 0.2s ease, transform 0.2s ease;}
+  .card:hover{box-shadow:var(--shadow-lg); transform:translateY(-2px);}
+  .product-card{width:260px; padding:var(--space-4);}
+  .product-card .img{height:150px; border-radius:var(--radius-lg); background:var(--gradient-blue); margin-bottom:var(--space-3); position:relative; overflow:hidden;}
+  .product-card .img::after{content:'IMG PLACEHOLDER'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:10px; color:rgba(255,255,255,0.85); letter-spacing:0.05em;}
+  .wishlist-btn{position:absolute; top:10px; right:10px; width:32px; height:32px; border-radius:50%; background:rgba(255,255,255,0.9); border:none; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:15px; box-shadow:var(--shadow-sm);}
+  .wishlist-btn.is-active{color:var(--color-secondary-500);}
+  .designer{font-family:var(--font-mono); font-size:10.5px; color:var(--color-ink-500); text-transform:uppercase; letter-spacing:0.06em;}
+  .product-title{font-family:var(--font-display); font-weight:700; font-size:15px; margin:4px 0 8px;}
+  .price-row{display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-3);}
+  .price-market{font-family:var(--font-mono); font-size:10.5px; color:var(--color-ink-500); text-decoration:line-through;}
+  .price-rent{font-family:var(--font-mono); font-size:17px; font-weight:700; color:var(--color-primary-700);}
+  .price-rent span{font-size:10.5px; color:var(--color-ink-500); font-weight:500;}
+
+  /* ===== NAVBAR ===== */
+  .navbar{background:var(--color-surface); border-radius:var(--radius-xl); box-shadow:var(--shadow-md); padding:14px 24px; display:flex; align-items:center; gap:var(--space-6); flex-wrap:wrap;}
+  .logo{font-family:var(--font-display); font-weight:800; font-size:18px; color:var(--color-primary-700); letter-spacing:-0.01em; margin-right:auto;}
+  .logo span{color:var(--color-secondary-500);}
+  .nav-links{display:flex; gap:var(--space-6); list-style:none; margin:0; padding:0;}
+  .nav-links a{font-family:var(--font-display); font-size:13.5px; font-weight:600; color:var(--color-ink-700); text-decoration:none;}
+  .nav-links a:hover{color:var(--color-primary-600);}
+  .nav-icons{display:flex; gap:var(--space-4); align-items:center; font-size:16px; color:var(--color-ink-700);}
+  .nav-icons .cart-count{position:relative;}
+  .nav-icons .cart-count::after{content:'2'; position:absolute; top:-6px; right:-8px; background:var(--color-secondary-500); color:#fff; font-size:9px; font-family:var(--font-mono); font-weight:700; border-radius:50%; width:15px; height:15px; display:flex; align-items:center; justify-content:center;}
+
+  /* ===== FOOTER ===== */
+  .footer{background:var(--color-ink-900); border-radius:var(--radius-xl); padding:var(--space-8); color:var(--color-ink-300);}
+  .footer-grid{display:grid; grid-template-columns:1.4fr repeat(3,1fr); gap:var(--space-6);}
+  .footer-col h4{font-family:var(--font-display); color:#fff; font-size:13px; margin:0 0 var(--space-3);}
+  .footer-col a{display:block; color:var(--color-ink-300); text-decoration:none; font-size:13px; margin-bottom:8px;}
+  .footer-col a:hover{color:#fff;}
+  .footer-bottom{margin-top:var(--space-8); padding-top:var(--space-4); border-top:1px solid rgba(255,255,255,0.1); font-family:var(--font-mono); font-size:11px; color:var(--color-ink-500); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;}
+
+  /* ===== RATING ===== */
+  .rating{display:inline-flex; gap:3px; font-size:18px; cursor:pointer;}
+  .rating .star{color:var(--color-ink-300);}
+  .rating .star.filled{color:var(--color-secondary-500);}
+  .rating-readout{font-family:var(--font-mono); font-size:12px; color:var(--color-ink-500); margin-left:8px;}
+
+  /* ===== CHIPS ===== */
+  .chip{display:inline-flex; align-items:center; gap:6px; padding:8px 16px; border-radius:var(--radius-full); border:1.5px solid var(--color-ink-100); background:var(--color-surface); font-family:var(--font-display); font-size:13px; font-weight:600; color:var(--color-ink-700); cursor:pointer; transition:all .15s ease;}
+  .chip.is-selected{background:var(--color-primary-50); border-color:var(--color-primary-500); color:var(--color-primary-700);}
+  .chip.is-selected::before{content:'✓ '; }
+
+  /* ===== TABS ===== */
+  .tabs{display:flex; gap:var(--space-6); border-bottom:1.5px solid var(--color-ink-100); margin-bottom:var(--space-4);}
+  .tab{font-family:var(--font-display); font-size:13.5px; font-weight:700; color:var(--color-ink-500); padding-bottom:12px; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1.5px;}
+  .tab.is-active{color:var(--color-primary-700); border-color:var(--color-primary-600);}
+  .tab-panel{display:none; font-size:14px; color:var(--color-ink-700); line-height:1.6;}
+  .tab-panel.is-active{display:block;}
+
+  /* ===== ACCORDION ===== */
+  .accordion-item{border-bottom:1px solid var(--color-ink-100);}
+  .accordion-head{display:flex; justify-content:space-between; align-items:center; padding:16px 0; cursor:pointer; font-family:var(--font-display); font-weight:700; font-size:14px;}
+  .accordion-head .chevron{transition:transform .2s ease; color:var(--color-primary-600);}
+  .accordion-item.is-open .chevron{transform:rotate(180deg);}
+  .accordion-body{max-height:0; overflow:hidden; transition:max-height .25s ease; font-size:13.5px; color:var(--color-ink-700); line-height:1.6;}
+  .accordion-item.is-open .accordion-body{max-height:200px; padding-bottom:16px;}
+
+  /* ===== SIDEBAR FILTERS ===== */
+  .sidebar{width:240px; background:var(--color-surface); border-radius:var(--radius-lg); border:1px solid var(--color-ink-100); padding:var(--space-4); box-shadow:var(--shadow-sm);}
+  .filter-group{padding:var(--space-3) 0; border-bottom:1px solid var(--color-ink-100);}
+  .filter-group h5{font-family:var(--font-display); font-size:12.5px; margin:0 0 10px; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-ink-700);}
+  .filter-row{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--color-ink-700); margin-bottom:8px;}
+  .filter-row input{accent-color:var(--color-primary-600);}
+  .range-track{height:4px; background:var(--color-ink-100); border-radius:2px; position:relative; margin:16px 4px;}
+  .range-fill{position:absolute; height:4px; background:var(--gradient-blue); border-radius:2px; left:20%; right:35%;}
+  .range-handle{position:absolute; width:14px; height:14px; background:#fff; border:2px solid var(--color-primary-600); border-radius:50%; top:-5px; box-shadow:var(--shadow-sm);}
+
+  /* ===== PAGINATION ===== */
+  .pagination{display:flex; gap:6px; align-items:center;}
+  .page-btn{width:34px; height:34px; border-radius:var(--radius-md); border:1px solid var(--color-ink-100); background:var(--color-surface); font-family:var(--font-mono); font-size:12.5px; color:var(--color-ink-700); cursor:pointer; display:flex; align-items:center; justify-content:center;}
+  .page-btn.is-active{background:var(--color-primary-600); color:#fff; border-color:var(--color-primary-600);}
+
+  /* ===== BREADCRUMBS ===== */
+  .breadcrumbs{display:flex; gap:8px; font-family:var(--font-mono); font-size:12px; color:var(--color-ink-500); align-items:center;}
+  .breadcrumbs a{color:var(--color-ink-500); text-decoration:none;}
+  .breadcrumbs .current{color:var(--color-primary-700); font-weight:600;}
+
+  /* ===== CALENDAR ===== */
+  .calendar{background:var(--color-surface); border:1px solid var(--color-ink-100); border-radius:var(--radius-lg); padding:var(--space-4); box-shadow:var(--shadow-sm); max-width:320px;}
+  .cal-head{display:flex; justify-content:space-between; align-items:center; font-family:var(--font-display); font-weight:700; font-size:14px; margin-bottom:var(--space-3);}
+  .cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:4px; text-align:center; font-family:var(--font-mono); font-size:11.5px;}
+  .cal-grid .dow{color:var(--color-ink-500); font-weight:600; padding-bottom:6px;}
+  .cal-day{padding:8px 0; border-radius:var(--radius-sm); cursor:pointer; color:var(--color-ink-700);}
+  .cal-day.is-booked{background:var(--color-error-bg); color:var(--color-error); text-decoration:line-through; cursor:not-allowed;}
+  .cal-day.is-selected{background:var(--color-primary-600); color:#fff;}
+  .cal-day.is-range{background:var(--color-primary-50); color:var(--color-primary-700);}
+  .cal-day.is-muted{color:var(--color-ink-300);}
+  .cal-summary{margin-top:var(--space-4); padding-top:var(--space-3); border-top:1px dashed var(--color-ink-100); font-family:var(--font-mono); font-size:12px; display:flex; justify-content:space-between; color:var(--color-ink-700);}
+
+  /* ===== EMPTY STATE ===== */
+  .empty-state{text-align:center; padding:var(--space-16) var(--space-6); background:var(--color-surface); border-radius:var(--radius-xl); border:1px dashed var(--color-ink-100);}
+  .empty-icon{width:64px; height:64px; border-radius:50%; background:var(--color-primary-50); color:var(--color-primary-600); display:flex; align-items:center; justify-content:center; font-size:26px; margin:0 auto var(--space-4);}
+  .empty-state h3{font-family:var(--font-display); font-size:17px; margin:0 0 6px;}
+  .empty-state p{font-size:13.5px; color:var(--color-ink-500); margin:0 0 var(--space-4);}
+
+  /* ===== SKELETON ===== */
+  @keyframes shimmer{0%{background-position:-200px 0;} 100%{background-position:200px 0;}}
+  .skeleton{background:linear-gradient(90deg, var(--color-ink-100) 25%, #f1f5f9 37%, var(--color-ink-100) 63%); background-size:400px 100%; animation:shimmer 1.4s infinite linear; border-radius:var(--radius-md);}
+  .skel-card{width:260px; padding:var(--space-4); background:var(--color-surface); border-radius:var(--radius-xl); border:1px solid var(--color-ink-100);}
+  .skel-img{height:150px; margin-bottom:12px;}
+  .skel-line{height:12px; margin-bottom:8px;}
+
+  /* ===== MODAL / TOAST ===== */
+  .modal-overlay{position:fixed; inset:0; background:rgba(11,18,32,0.5); display:none; align-items:center; justify-content:center; z-index:50;}
+  .modal-overlay.is-open{display:flex;}
+  .modal{background:var(--color-surface); border-radius:var(--radius-xl); padding:var(--space-8); max-width:380px; width:90%; box-shadow:var(--shadow-xl);}
+  .modal h3{font-family:var(--font-display); margin:0 0 8px;}
+  .modal p{color:var(--color-ink-700); font-size:14px; margin:0 0 var(--space-6);}
+  .toast{position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(100px); background:var(--color-ink-900); color:#fff; padding:14px 24px; border-radius:var(--radius-full); font-family:var(--font-display); font-size:13.5px; font-weight:600; box-shadow:var(--shadow-xl); display:flex; align-items:center; gap:10px; transition:transform .3s ease; z-index:60;}
+  .toast.is-shown{transform:translateX(-50%) translateY(0);}
+  .toast .dot{width:8px; height:8px; border-radius:50%; background:var(--color-success);}
+
+  footer.page-footer{border-top:1px solid var(--color-ink-100); padding-top:var(--space-8); color:var(--color-ink-500); font-size:13px; font-family:var(--font-mono);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="eyebrow">Bags On Rent · Design System · Phase 2 of 5</div>
+    <h1>Core Components</h1>
+    <p class="lede">Every reusable UI primitive the platform is built from — with default, hover, active, disabled, and error states shown side by side. Live interactions (tabs, accordion, rating, chips, calendar, modal, toast) are functional in this file.</p>
+  </div>
+
+  <!-- BUTTONS -->
+  <section>
+    <div class="section-head"><span class="section-num">01</span><h2>Buttons</h2></div>
+    <p class="section-desc">Primary (filled royal blue) drives the main action per screen. Orange is reserved for cart/urgency actions. Secondary and ghost are for lower-emphasis choices.</p>
+    <div class="subgrid cols-4">
+      <div class="state-card"><button class="btn btn-primary">Rent Now</button><div class="state-label">Default</div></div>
+      <div class="state-card"><button class="btn btn-primary is-hover">Rent Now</button><div class="state-label">Hover</div></div>
+      <div class="state-card"><button class="btn btn-primary is-active">Rent Now</button><div class="state-label">Active</div></div>
+      <div class="state-card"><button class="btn btn-primary is-focus">Rent Now</button><div class="state-label">Focus</div></div>
+      <div class="state-card"><button class="btn btn-secondary">Explore</button><div class="state-label">Secondary</div></div>
+      <div class="state-card"><button class="btn btn-orange">Add to Bag</button><div class="state-label">Orange / CTA</div></div>
+      <div class="state-card"><button class="btn btn-ghost">Save</button><div class="state-label">Ghost</div></div>
+      <div class="state-card"><button class="btn btn-disabled" disabled>Sold Out</button><div class="state-label">Disabled</div></div>
+    </div>
+  </section>
+
+  <!-- INPUTS -->
+  <section>
+    <div class="section-head"><span class="section-num">02</span><h2>Inputs &amp; Dropdown</h2></div>
+    <p class="section-desc">Border-only default state, blue glow ring on focus, red on error — never color alone (icon + text always accompany error states for accessibility).</p>
+    <div class="subgrid cols-3">
+      <div class="field"><label>Full Name</label><input class="input" placeholder="e.g. Ananya Rao"><span class="help-text">We'll use this for delivery</span></div>
+      <div class="field"><label>Full Name</label><input class="input is-focus" placeholder="e.g. Ananya Rao"><span class="help-text">Focused state</span></div>
+      <div class="field"><label>Pincode</label><input class="input is-error" value="56001"><span class="help-text is-error">⚠ Enter a valid 6-digit pincode</span></div>
+      <div class="field"><label>City</label><input class="input is-disabled" value="Bengaluru" disabled><span class="help-text">Locked to delivery address</span></div>
+      <div class="field"><label>Search bags</label>
+        <div class="search-input"><span class="icon">🔍</span><input class="input" placeholder="Search designer, brand, occasion…"></div>
+      </div>
+      <div class="field"><label>Occasion</label>
+        <select class="input select"><option>Wedding</option><option>Vacation</option><option>Business Trip</option></select>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDS -->
+  <section>
+    <div class="section-head"><span class="section-num">03</span><h2>Cards &amp; Product Card</h2></div>
+    <p class="section-desc">Product card wishlist icon is a live toggle. Availability uses the tag motif from Phase 1, never color alone.</p>
+    <div class="subgrid cols-3">
+      <div class="card"><h3 style="font-family:var(--font-display); margin:0 0 8px; font-size:15px;">Generic Card</h3><p style="font-size:13.5px; color:var(--color-ink-700); margin:0;">Base surface used for dashboard widgets, reviews, and info panels.</p></div>
+      <div class="card product-card" style="position:relative;">
+        <button class="wishlist-btn" onclick="this.classList.toggle('is-active'); this.textContent=this.classList.contains('is-active')?'♥':'♡'">♡</button>
+        <div class="img"></div>
+        <div class="designer">Coach</div>
+        <div class="product-title">Tabby Shoulder Bag</div>
+        <div class="price-row"><span class="price-market">₹32,000</span><span class="tag tag-green" style="padding:3px 10px 3px 16px; font-size:9.5px;">Available</span></div>
+        <div class="price-rent">₹649 <span>/ day</span></div>
+      </div>
+      <div class="card product-card">
+        <div class="img"></div>
+        <div class="designer">Tumi</div>
+        <div class="product-title">Alpha Cabin Bag</div>
+        <div class="price-row"><span class="price-market">₹58,000</span><span class="tag tag-orange" style="padding:3px 10px 3px 16px; font-size:9.5px;">2 left</span></div>
+        <div class="price-rent">₹899 <span>/ day</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAVBAR -->
+  <section>
+    <div class="section-head"><span class="section-num">04</span><h2>Navbar</h2></div>
+    <p class="section-desc">Sticky on scroll; collapses to a hamburger + icon row below 768px.</p>
+    <div class="navbar">
+      <div class="logo">Bags<span>On</span>Rent</div>
+      <ul class="nav-links">
+        <li><a href="#">Women's</a></li><li><a href="#">Men's</a></li><li><a href="#">Travel</a></li><li><a href="#">Designers</a></li><li><a href="#">Locations</a></li>
+      </ul>
+      <div class="nav-icons">
+        <span>🔍</span><span>♡</span><span class="cart-count">🛍</span><button class="btn btn-primary btn-sm">Login</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RATING + CHIPS -->
+  <section>
+    <div class="section-head"><span class="section-num">05</span><h2>Rating &amp; Filter Chips</h2></div>
+    <p class="section-desc">Click a star to set a rating. Click chips to toggle filters (multi-select).</p>
+    <div class="subgrid cols-2">
+      <div>
+        <div class="rating" id="rating">
+          <span class="star filled" data-v="1">★</span><span class="star filled" data-v="2">★</span><span class="star filled" data-v="3">★</span><span class="star filled" data-v="4">★</span><span class="star" data-v="5">★</span>
+        </div><span class="rating-readout">4.0 (238 rentals)</span>
+      </div>
+      <div class="row" style="display:flex; flex-wrap:wrap; gap:10px;">
+        <span class="chip is-selected" onclick="this.classList.toggle('is-selected')">Prada</span>
+        <span class="chip" onclick="this.classList.toggle('is-selected')">Gucci</span>
+        <span class="chip is-selected" onclick="this.classList.toggle('is-selected')">Under ₹1,000/day</span>
+        <span class="chip" onclick="this.classList.toggle('is-selected')">Weekend Trip</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABS + ACCORDION -->
+  <section>
+    <div class="section-head"><span class="section-num">06</span><h2>Tabs &amp; Accordion</h2></div>
+    <p class="section-desc">Tabs for product detail sections; accordion for FAQs and policy pages.</p>
+    <div class="subgrid cols-2">
+      <div>
+        <div class="tabs">
+          <div class="tab is-active" onclick="showTab(0)">Description</div>
+          <div class="tab" onclick="showTab(1)">Specifications</div>
+          <div class="tab" onclick="showTab(2)">Reviews</div>
+        </div>
+        <div class="tab-panel is-active" id="tab-0">Structured saffiano-leather tote with gold hardware. Comes with authenticity card and dust bag.</div>
+        <div class="tab-panel" id="tab-1">Material: Saffiano leather · Dimensions: 34×26×14cm · Weight: 780g</div>
+        <div class="tab-panel" id="tab-2">4.6★ average across 238 verified rentals.</div>
+      </div>
+      <div>
+        <div class="accordion-item is-open">
+          <div class="accordion-head" onclick="this.parentElement.classList.toggle('is-open')"><span>What's included in the security deposit?</span><span class="chevron">⌄</span></div>
+          <div class="accordion-body">A refundable deposit covering accidental damage, returned within 3–5 days after the item passes inspection.</div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head" onclick="this.parentElement.classList.toggle('is-open')"><span>Can I extend my rental?</span><span class="chevron">⌄</span></div>
+          <div class="accordion-body">Yes, extensions are available in the app up to 24 hours before your return date, subject to availability.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIDEBAR FILTERS -->
+  <section>
+    <div class="section-head"><span class="section-num">07</span><h2>Sidebar Filters</h2></div>
+    <p class="section-desc">Used on the Product Listing Page. Collapses to a slide-over drawer on mobile.</p>
+    <div class="sidebar">
+      <div class="filter-group">
+        <h5>Designer</h5>
+        <div class="filter-row"><input type="checkbox" checked><span>Prada</span></div>
+        <div class="filter-row"><input type="checkbox"><span>Coach</span></div>
+        <div class="filter-row"><input type="checkbox"><span>Tumi</span></div>
+      </div>
+      <div class="filter-group">
+        <h5>Rental Price / Day</h5>
+        <div class="range-track"><div class="range-fill"></div><div class="range-handle" style="left:20%"></div><div class="range-handle" style="left:65%"></div></div>
+        <div style="display:flex; justify-content:space-between;"><span class="help-text">₹400</span><span class="help-text">₹2,000</span></div>
+      </div>
+      <div class="filter-group" style="border-bottom:none;">
+        <h5>Availability</h5>
+        <div class="filter-row"><input type="checkbox" checked><span>Available now</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGINATION + BREADCRUMBS -->
+  <section>
+    <div class="section-head"><span class="section-num">08</span><h2>Pagination &amp; Breadcrumbs</h2></div>
+    <div class="subgrid cols-2">
+      <div class="pagination">
+        <button class="page-btn">‹</button>
+        <button class="page-btn is-active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn">…</button>
+        <button class="page-btn">12</button>
+        <button class="page-btn">›</button>
+      </div>
+      <div class="breadcrumbs"><a href="#">Home</a><span>/</span><a href="#">Women's Bags</a><span>/</span><span class="current">Tote Bags</span></div>
+    </div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section>
+    <div class="section-head"><span class="section-num">09</span><h2>Booking Calendar</h2></div>
+    <p class="section-desc">Booked dates are struck through and unselectable; selected range highlights in primary tones; totals compute live in the summary strip.</p>
+    <div class="calendar">
+      <div class="cal-head"><span>‹</span><span>November 2026</span><span>›</span></div>
+      <div class="cal-grid">
+        <span class="dow">S</span><span class="dow">M</span><span class="dow">T</span><span class="dow">W</span><span class="dow">T</span><span class="dow">F</span><span class="dow">S</span>
+        <span class="cal-day is-muted">27</span><span class="cal-day is-muted">28</span><span class="cal-day is-muted">29</span><span class="cal-day is-muted">30</span><span class="cal-day">31</span><span class="cal-day">1</span><span class="cal-day">2</span>
+        <span class="cal-day">3</span><span class="cal-day is-selected">4</span><span class="cal-day is-range">5</span><span class="cal-day is-range">6</span><span class="cal-day is-selected">7</span><span class="cal-day is-booked">8</span><span class="cal-day is-booked">9</span>
+        <span class="cal-day">10</span><span class="cal-day">11</span><span class="cal-day">12</span><span class="cal-day">13</span><span class="cal-day">14</span><span class="cal-day">15</span><span class="cal-day">16</span>
+      </div>
+      <div class="cal-summary"><span>4–7 Nov · 3 nights</span><span>₹2,397 + ₹5,000 deposit</span></div>
+    </div>
+  </section>
+
+  <!-- EMPTY STATE + SKELETON -->
+  <section>
+    <div class="section-head"><span class="section-num">10</span><h2>Empty States &amp; Loading Skeletons</h2></div>
+    <div class="subgrid cols-2">
+      <div class="empty-state">
+        <div class="empty-icon">♡</div>
+        <h3>Your wishlist is empty</h3>
+        <p>Save bags you love and we'll alert you when they become available.</p>
+        <button class="btn btn-primary btn-sm">Browse Collection</button>
+      </div>
+      <div class="skel-card">
+        <div class="skeleton skel-img"></div>
+        <div class="skeleton skel-line" style="width:40%"></div>
+        <div class="skeleton skel-line" style="width:70%"></div>
+        <div class="skeleton skel-line" style="width:50%; height:18px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL + TOAST TRIGGER -->
+  <section>
+    <div class="section-head"><span class="section-num">11</span><h2>Modal &amp; Toast</h2></div>
+    <p class="section-desc">Modal confirms destructive or high-stakes actions (e.g. cancelling a booking); toast confirms lightweight actions (e.g. added to wishlist).</p>
+    <div class="row" style="display:flex; gap:12px;">
+      <button class="btn btn-secondary" onclick="document.getElementById('modal').classList.add('is-open')">Cancel Booking</button>
+      <button class="btn btn-ghost" onclick="showToast()">Add to Wishlist</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <section>
+    <div class="section-head"><span class="section-num">12</span><h2>Footer</h2></div>
+    <div class="footer">
+      <div class="footer-grid">
+        <div class="footer-col"><div class="logo" style="color:#fff;">Bags<span style="color:var(--color-secondary-500);">On</span>Rent</div><p style="font-size:12.5px; margin-top:10px; max-width:220px;">Premium bag &amp; travel gear rentals across India.</p></div>
+        <div class="footer-col"><h4>Shop</h4><a href="#">Women's Bags</a><a href="#">Men's Bags</a><a href="#">Travel</a></div>
+        <div class="footer-col"><h4>Support</h4><a href="#">Contact Us</a><a href="#">FAQs</a><a href="#">Track Order</a></div>
+        <div class="footer-col"><h4>Policies</h4><a href="#">Rental Policy</a><a href="#">Cancellation</a><a href="#">Privacy</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Bags On Rent</span><span>Made for travelers, worn by everyone</span></div>
+    </div>
+  </section>
+
+  <footer class="page-footer">bags-on-rent · components.css · v0.1 · Phase 2 of 5 — Core Components</footer>
+</div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h3>Cancel this booking?</h3>
+    <p>Your deposit will be refunded within 3–5 business days. This can't be undone.</p>
+    <div style="display:flex; gap:10px;">
+      <button class="btn btn-error" style="flex:1; justify-content:center;" onclick="document.getElementById('modal').classList.remove('is-open')">Yes, Cancel</button>
+      <button class="btn btn-ghost" style="flex:1; justify-content:center;" onclick="document.getElementById('modal').classList.remove('is-open')">Keep Booking</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"><span class="dot"></span> Added to your wishlist</div>
+
+<script>
+  function showTab(i){
+    document.querySelectorAll('.tab').forEach((t,idx)=>t.classList.toggle('is-active', idx===i));
+    document.querySelectorAll('.tab-panel').forEach((p,idx)=>p.classList.toggle('is-active', idx===i));
+  }
+  document.querySelectorAll('#rating .star').forEach(star=>{
+    star.addEventListener('click', ()=>{
+      const v = +star.dataset.v;
+      document.querySelectorAll('#rating .star').forEach(s=>s.classList.toggle('filled', +s.dataset.v <= v));
+    });
+  });
+  function showToast(){
+    const t = document.getElementById('toast');
+    t.classList.add('is-shown');
+    setTimeout(()=>t.classList.remove('is-shown'), 2200);
+  }
+</script>
+</body>
+</html>

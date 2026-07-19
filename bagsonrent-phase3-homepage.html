@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bags On Rent — Home Page (Phase 3)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --color-primary-900:#0f2f8f; --color-primary-700:#1d4ed8; --color-primary-600:#2563EB; --color-primary-500:#3b82f6; --color-primary-100:#dbe7fe; --color-primary-50:#eef3ff;
+    --color-secondary-700:#c2570c; --color-secondary-600:#ea6a11; --color-secondary-500:#F97316; --color-secondary-100:#ffe3cc; --color-secondary-50:#fff3e8;
+    --color-bg:#F8FAFC; --color-surface:#ffffff;
+    --color-ink-900:#0b1220; --color-ink-700:#334155; --color-ink-500:#64748b; --color-ink-300:#cbd5e1; --color-ink-100:#e6ebf1;
+    --color-success:#16a34a; --color-success-bg:#e9f9ef;
+    --gradient-blue: linear-gradient(135deg, #2563EB 0%, #60a5fa 100%);
+    --gradient-hero: linear-gradient(120deg, rgba(11,18,32,0.75) 0%, rgba(37,99,235,0.55) 55%, rgba(249,115,22,0.35) 100%);
+    --font-display:'Manrope', sans-serif; --font-body:'Inter', sans-serif; --font-mono:'IBM Plex Mono', monospace;
+    --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px; --space-12:48px; --space-16:64px; --space-24:96px;
+    --radius-sm:8px; --radius-md:12px; --radius-lg:16px; --radius-xl:20px; --radius-2xl:24px; --radius-full:999px;
+    --shadow-xs: 0 1px 2px rgba(15,23,42,0.04); --shadow-sm: 0 2px 8px rgba(15,23,42,0.06); --shadow-md: 0 8px 24px rgba(15,23,42,0.08); --shadow-lg: 0 16px 40px rgba(15,23,42,0.10); --shadow-xl: 0 24px 64px rgba(15,23,42,0.14);
+    --shadow-primary-glow: 0 12px 32px rgba(37,99,235,0.22);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--color-bg); color:var(--color-ink-900); font-family:var(--font-body); -webkit-font-smoothing:antialiased;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 var(--space-6);}
+  section{padding:var(--space-16) 0;}
+  .eyebrow{font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--color-secondary-600); font-weight:600; margin-bottom:10px;}
+  h2{font-family:var(--font-display); font-size:clamp(24px,3vw,32px); font-weight:800; letter-spacing:-0.01em; margin:0 0 8px;}
+  .section-sub{color:var(--color-ink-500); font-size:14.5px; margin:0 0 var(--space-8); max-width:520px;}
+  .section-topline{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; margin-bottom:var(--space-8);}
+  .link-more{font-family:var(--font-display); font-weight:700; font-size:13.5px; color:var(--color-primary-700); text-decoration:none; white-space:nowrap;}
+
+  .tag{position:relative; display:inline-flex; align-items:center; gap:6px; background:var(--color-surface); border:1px solid var(--color-ink-100); border-radius:var(--radius-md) var(--radius-sm) var(--radius-sm) var(--radius-md); padding:5px 12px 5px 18px; font-family:var(--font-mono); font-size:10.5px; font-weight:600; color:var(--color-ink-700); box-shadow:var(--shadow-xs);}
+  .tag::before{content:''; position:absolute; left:8px; top:50%; transform:translateY(-50%); width:5px; height:5px; border-radius:50%; background:var(--color-bg); border:1px solid var(--color-ink-300);}
+  .tag.tag-green{color:var(--color-success); border-color:#cdefdb; background:var(--color-success-bg);}
+  .tag.tag-green::before{background:var(--color-success-bg); border-color:var(--color-success);}
+  .tag.tag-orange{color:var(--color-secondary-700); border-color:var(--color-secondary-100); background:var(--color-secondary-50);}
+  .tag.tag-orange::before{background:var(--color-secondary-50); border-color:var(--color-secondary-500);}
+
+  .btn{font-family:var(--font-display); font-weight:700; font-size:14px; border:none; cursor:pointer; border-radius:var(--radius-full); padding:13px 26px; display:inline-flex; align-items:center; gap:8px; transition:all .15s ease;}
+  .btn-primary{background:var(--color-primary-600); color:#fff; box-shadow:var(--shadow-primary-glow);}
+  .btn-primary:hover{background:var(--color-primary-700); transform:translateY(-1px);}
+  .btn-white{background:#fff; color:var(--color-ink-900);}
+  .btn-white:hover{background:var(--color-primary-50); color:var(--color-primary-700);}
+  .btn-outline-white{background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,0.6);}
+  .btn-outline-white:hover{background:rgba(255,255,255,0.12);}
+
+  /* NAVBAR */
+  .navbar{background:rgba(255,255,255,0.9); backdrop-filter:blur(10px); box-shadow:var(--shadow-sm); padding:14px 0; position:sticky; top:0; z-index:10;}
+  .navbar .wrap{display:flex; align-items:center; gap:var(--space-8);}
+  .logo{font-family:var(--font-display); font-weight:800; font-size:18px; color:var(--color-primary-700); margin-right:auto;}
+  .logo span{color:var(--color-secondary-500);}
+  .nav-links{display:flex; gap:var(--space-6); list-style:none; margin:0; padding:0;}
+  .nav-links a{font-family:var(--font-display); font-size:13.5px; font-weight:600; color:var(--color-ink-700); text-decoration:none;}
+  .nav-links a:hover{color:var(--color-primary-600);}
+  .nav-icons{display:flex; gap:var(--space-4); align-items:center; font-size:16px;}
+
+  /* HERO */
+  .hero{position:relative; border-radius:var(--radius-2xl); overflow:hidden; margin-top:var(--space-8); min-height:520px; display:flex; align-items:center;}
+  .hero img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;}
+  .hero::after{content:''; position:absolute; inset:0; background:var(--gradient-hero); z-index:1;}
+  .hero-content{position:relative; z-index:2; padding:var(--space-16) var(--space-16); max-width:640px; color:#fff;}
+  .hero-content .eyebrow{color:var(--color-secondary-100);}
+  .hero-content h1{font-family:var(--font-display); font-weight:800; font-size:clamp(34px,5vw,56px); line-height:1.05; letter-spacing:-0.02em; margin:0 0 var(--space-4);}
+  .hero-content p{font-size:16px; line-height:1.6; color:rgba(255,255,255,0.9); margin:0 0 var(--space-8); max-width:480px;}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+
+  /* CATEGORY GRID */
+  .cat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:var(--space-4);}
+  .cat-card{position:relative; border-radius:var(--radius-xl); overflow:hidden; height:220px; box-shadow:var(--shadow-md); transition:transform .2s ease;}
+  .cat-card:hover{transform:translateY(-4px);}
+  .cat-card img{width:100%; height:100%; object-fit:cover;}
+  .cat-card::after{content:''; position:absolute; inset:0; background:linear-gradient(0deg, rgba(11,18,32,0.75) 0%, rgba(11,18,32,0) 55%);}
+  .cat-label{position:absolute; bottom:16px; left:18px; z-index:2; color:#fff; font-family:var(--font-display); font-weight:700; font-size:16px;}
+  .cat-count{position:absolute; bottom:16px; right:18px; z-index:2; color:rgba(255,255,255,0.85); font-family:var(--font-mono); font-size:11px;}
+
+  /* PRODUCT CARD (trending) */
+  .prod-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:var(--space-4);}
+  .product-card{background:var(--color-surface); border-radius:var(--radius-xl); box-shadow:var(--shadow-md); border:1px solid var(--color-ink-100); padding:var(--space-4); transition:all .2s ease;}
+  .product-card:hover{box-shadow:var(--shadow-lg); transform:translateY(-3px);}
+  .product-card .img{height:170px; border-radius:var(--radius-lg); overflow:hidden; margin-bottom:var(--space-3); position:relative;}
+  .product-card .img img{width:100%; height:100%; object-fit:cover;}
+  .wishlist-btn{position:absolute; top:10px; right:10px; width:30px; height:30px; border-radius:50%; background:rgba(255,255,255,0.92); border:none; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:14px; box-shadow:var(--shadow-sm);}
+  .designer{font-family:var(--font-mono); font-size:10.5px; color:var(--color-ink-500); text-transform:uppercase; letter-spacing:0.06em;}
+  .product-title{font-family:var(--font-display); font-weight:700; font-size:15px; margin:4px 0 8px;}
+  .price-row{display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-3);}
+  .price-market{font-family:var(--font-mono); font-size:10.5px; color:var(--color-ink-500); text-decoration:line-through;}
+  .price-rent{font-family:var(--font-mono); font-size:16.5px; font-weight:700; color:var(--color-primary-700);}
+  .price-rent span{font-size:10.5px; color:var(--color-ink-500); font-weight:500;}
+
+  /* DESIGNER STRIP */
+  .designer-strip{display:grid; grid-template-columns:repeat(5,1fr); gap:var(--space-4);}
+  .designer-tile{background:var(--color-surface); border:1px solid var(--color-ink-100); border-radius:var(--radius-lg); padding:var(--space-6) var(--space-4); text-align:center; box-shadow:var(--shadow-sm); transition:all .2s ease;}
+  .designer-tile:hover{border-color:var(--color-primary-500); box-shadow:var(--shadow-md);}
+  .designer-tile .mark{font-family:var(--font-display); font-weight:800; font-size:17px; margin-bottom:4px;}
+  .designer-tile .count{font-family:var(--font-mono); font-size:10.5px; color:var(--color-ink-500);}
+
+  /* DESTINATIONS */
+  .dest-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:var(--space-4);}
+  .dest-card{position:relative; border-radius:var(--radius-xl); overflow:hidden; height:190px; box-shadow:var(--shadow-md);}
+  .dest-card img{width:100%; height:100%; object-fit:cover;}
+  .dest-card::after{content:''; position:absolute; inset:0; background:linear-gradient(0deg, rgba(11,18,32,0.7) 0%, rgba(11,18,32,0) 60%);}
+  .dest-label{position:absolute; bottom:14px; left:16px; z-index:2; color:#fff;}
+  .dest-label .city{font-family:var(--font-display); font-weight:700; font-size:15px;}
+  .dest-label .hint{font-family:var(--font-mono); font-size:10px; color:rgba(255,255,255,0.8);}
+
+  /* WHY RENT */
+  .why-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:var(--space-6);}
+  .why-card{text-align:center; padding:var(--space-6);}
+  .why-icon{width:56px; height:56px; border-radius:50%; background:var(--color-primary-50); color:var(--color-primary-600); display:flex; align-items:center; justify-content:center; font-size:22px; margin:0 auto var(--space-4);}
+  .why-card h4{font-family:var(--font-display); font-size:15px; margin:0 0 6px;}
+  .why-card p{font-size:13px; color:var(--color-ink-500); margin:0; line-height:1.55;}
+
+  /* HOW IT WORKS */
+  .how-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:var(--space-6); position:relative;}
+  .how-step{position:relative;}
+  .how-num{font-family:var(--font-mono); font-size:13px; color:var(--color-primary-600); font-weight:700; margin-bottom:10px;}
+  .how-step h4{font-family:var(--font-display); font-size:15.5px; margin:0 0 6px;}
+  .how-step p{font-size:13px; color:var(--color-ink-500); margin:0; line-height:1.55;}
+
+  /* TESTIMONIALS */
+  .testi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-6);}
+  .testi-card{background:var(--color-surface); border-radius:var(--radius-xl); padding:var(--space-6); box-shadow:var(--shadow-sm); border:1px solid var(--color-ink-100);}
+  .testi-stars{color:var(--color-secondary-500); font-size:14px; margin-bottom:12px;}
+  .testi-quote{font-size:13.5px; color:var(--color-ink-700); line-height:1.65; margin:0 0 var(--space-4);}
+  .testi-person{display:flex; align-items:center; gap:10px;}
+  .testi-avatar{width:36px; height:36px; border-radius:50%; overflow:hidden;}
+  .testi-avatar img{width:100%; height:100%; object-fit:cover;}
+  .testi-name{font-family:var(--font-display); font-weight:700; font-size:13px;}
+  .testi-loc{font-family:var(--font-mono); font-size:10.5px; color:var(--color-ink-500);}
+
+  /* INSTAGRAM */
+  .insta-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:10px;}
+  .insta-tile{aspect-ratio:1; border-radius:var(--radius-md); overflow:hidden; position:relative;}
+  .insta-tile img{width:100%; height:100%; object-fit:cover; transition:transform .3s ease;}
+  .insta-tile:hover img{transform:scale(1.08);}
+
+  /* PARTNERS */
+  .partner-strip{display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--space-6); align-items:center; opacity:0.75;}
+  .partner-mark{font-family:var(--font-display); font-weight:800; font-size:17px; color:var(--color-ink-500); letter-spacing:-0.01em;}
+
+  /* NEWSLETTER */
+  .newsletter{background:var(--gradient-blue); border-radius:var(--radius-2xl); padding:var(--space-16); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-6); color:#fff;}
+  .newsletter h3{font-family:var(--font-display); font-size:24px; margin:0 0 6px;}
+  .newsletter p{margin:0; font-size:13.5px; color:rgba(255,255,255,0.85);}
+  .newsletter-form{display:flex; gap:10px;}
+  .newsletter-form input{padding:13px 18px; border-radius:var(--radius-full); border:none; font-family:var(--font-body); font-size:14px; width:260px; outline:none;}
+  .newsletter-form button{border:none; background:var(--color-ink-900); color:#fff; font-family:var(--font-display); font-weight:700; padding:13px 24px; border-radius:var(--radius-full); cursor:pointer;}
+
+  /* FOOTER */
+  .footer{background:var(--color-ink-900); color:var(--color-ink-300); padding:var(--space-16) 0 var(--space-8);}
+  .footer-grid{display:grid; grid-template-columns:1.4fr repeat(4,1fr); gap:var(--space-6);}
+  .footer-col h4{font-family:var(--font-display); color:#fff; font-size:13px; margin:0 0 var(--space-3);}
+  .footer-col a{display:block; color:var(--color-ink-300); text-decoration:none; font-size:13px; margin-bottom:8px;}
+  .footer-col a:hover{color:#fff;}
+  .footer-bottom{margin-top:var(--space-8); padding-top:var(--space-4); border-top:1px solid rgba(255,255,255,0.1); font-family:var(--font-mono); font-size:11px; color:var(--color-ink-500); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;}
+
+  @media (max-width: 900px){
+    .cat-grid, .prod-grid, .dest-grid{grid-template-columns:repeat(2,1fr);}
+    .designer-strip{grid-template-columns:repeat(2,1fr);}
+    .why-grid, .how-grid, .testi-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:repeat(2,1fr);}
+    .nav-links{display:none;}
+    .insta-grid{grid-template-columns:repeat(3,1fr);}
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="wrap">
+    <div class="logo">Bags<span>On</span>Rent</div>
+    <ul class="nav-links">
+      <li><a href="#">Women's</a></li><li><a href="#">Men's</a></li><li><a href="#">Travel</a></li><li><a href="#">Designers</a></li><li><a href="#">Occasions</a></li><li><a href="#">Locations</a></li>
+    </ul>
+    <div class="nav-icons"><span>🔍</span><span>♡</span><span>🛍</span><button class="btn btn-primary" style="padding:9px 18px; font-size:12.5px;">Login</button></div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <img src="https://picsum.photos/id/1060/1400/700" alt="Traveler with premium luggage">
+    <div class="hero-content">
+      <div class="eyebrow">Premium bag &amp; travel gear rentals</div>
+      <h1>Rent the Look.<br>Own the Experience.</h1>
+      <p>Premium handbags, backpacks, travel luggage &amp; designer collections — without the commitment of ownership.</p>
+      <div class="hero-actions">
+        <button class="btn btn-white">Explore Collection</button>
+        <button class="btn btn-outline-white">Rent Now →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED CATEGORIES -->
+  <section>
+    <div class="eyebrow">Shop by category</div>
+    <div class="section-topline"><h2>Featured Categories</h2></div>
+    <div class="cat-grid">
+      <div class="cat-card"><img src="https://picsum.photos/id/1027/400/500" alt="Women's bags"><span class="cat-label">Women's Bags</span><span class="cat-count">128 items</span></div>
+      <div class="cat-card"><img src="https://picsum.photos/id/1005/400/500" alt="Men's bags"><span class="cat-label">Men's Bags</span><span class="cat-count">86 items</span></div>
+      <div class="cat-card"><img src="https://picsum.photos/id/1040/400/500" alt="Travel luggage"><span class="cat-label">Travel Collection</span><span class="cat-count">64 items</span></div>
+      <div class="cat-card"><img src="https://picsum.photos/id/1041/400/500" alt="Designer bags"><span class="cat-label">Designer Edit</span><span class="cat-count">42 items</span></div>
+    </div>
+  </section>
+
+  <!-- TRENDING RENTALS -->
+  <section>
+    <div class="section-topline">
+      <div><div class="eyebrow">Most rented this week</div><h2>Trending Rentals</h2></div>
+      <a class="link-more" href="#">View all →</a>
+    </div>
+    <div class="prod-grid">
+      <div class="product-card">
+        <div class="img"><button class="wishlist-btn">♡</button><img src="https://picsum.photos/id/21/400/300" alt="Saffiano tote"></div>
+        <div class="designer">Prada</div><div class="product-title">Saffiano Tote</div>
+        <div class="price-row"><span class="price-market">₹48,000</span><span class="tag tag-green">Available</span></div>
+        <div class="price-rent">₹799 <span>/ day</span></div>
+      </div>
+      <div class="product-card">
+        <div class="img"><button class="wishlist-btn">♡</button><img src="https://picsum.photos/id/26/400/300" alt="Tabby bag"></div>
+        <div class="designer">Coach</div><div class="product-title">Tabby Shoulder Bag</div>
+        <div class="price-row"><span class="price-market">₹32,000</span><span class="tag tag-green">Available</span></div>
+        <div class="price-rent">₹649 <span>/ day</span></div>
+      </div>
+      <div class="product-card">
+        <div class="img"><button class="wishlist-btn">♡</button><img src="https://picsum.photos/id/48/400/300" alt="Alpha cabin bag"></div>
+        <div class="designer">Tumi</div><div class="product-title">Alpha Cabin Bag</div>
+        <div class="price-row"><span class="price-market">₹58,000</span><span class="tag tag-orange">2 left</span></div>
+        <div class="price-rent">₹899 <span>/ day</span></div>
+      </div>
+      <div class="product-card">
+        <div class="img"><button class="wishlist-btn">♡</button><img src="https://picsum.photos/id/96/400/300" alt="Sling bag"></div>
+        <div class="designer">Fossil</div><div class="product-title">Weekender Duffel</div>
+        <div class="price-row"><span class="price-market">₹21,000</span><span class="tag tag-green">Available</span></div>
+        <div class="price-rent">₹499 <span>/ day</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESIGNER COLLECTIONS -->
+  <section>
+    <div class="eyebrow">Curated by house</div>
+    <div class="section-topline"><h2>Designer Collections</h2></div>
+    <div class="designer-strip">
+      <div class="designer-tile"><div class="mark">Prada</div><div class="count">18 pieces</div></div>
+      <div class="designer-tile"><div class="mark">Coach</div><div class="count">24 pieces</div></div>
+      <div class="designer-tile"><div class="mark">Tumi</div><div class="count">15 pieces</div></div>
+      <div class="designer-tile"><div class="mark">Fossil</div><div class="count">21 pieces</div></div>
+      <div class="designer-tile"><div class="mark">Michael Kors</div><div class="count">19 pieces</div></div>
+    </div>
+  </section>
+
+  <!-- POPULAR DESTINATIONS -->
+  <section>
+    <div class="eyebrow">Pack for the trip</div>
+    <div class="section-topline"><h2>Popular Destinations</h2></div>
+    <div class="dest-grid">
+      <div class="dest-card"><img src="https://picsum.photos/id/1002/400/300" alt="Goa"><div class="dest-label"><div class="city">Goa</div><div class="hint">Beach duffels &amp; totes</div></div></div>
+      <div class="dest-card"><img src="https://picsum.photos/id/1015/400/300" alt="Manali"><div class="dest-label"><div class="city">Manali</div><div class="hint">Trekking backpacks</div></div></div>
+      <div class="dest-card"><img src="https://picsum.photos/id/1016/400/300" alt="Dubai"><div class="dest-label"><div class="city">Dubai</div><div class="hint">Designer clutches</div></div></div>
+      <div class="dest-card"><img src="https://picsum.photos/id/1039/400/300" alt="Bali"><div class="dest-label"><div class="city">Bali</div><div class="hint">Cabin bags</div></div></div>
+    </div>
+  </section>
+
+  <!-- WHY RENT -->
+  <section>
+    <div class="section-topline" style="justify-content:center; text-align:center; flex-direction:column;">
+      <div class="eyebrow">The case for renting</div><h2>Why Rent?</h2>
+      <p class="section-sub" style="margin:0 auto;">Luxury shouldn't sit in a closet 350 days a year.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon">♻</div><h4>Sustainable</h4><p>One bag, many wardrobes — less production, less waste.</p></div>
+      <div class="why-card"><div class="why-icon">₹</div><h4>Affordable Luxury</h4><p>Carry a ₹50,000 bag for the price of a dinner out.</p></div>
+      <div class="why-card"><div class="why-icon">✦</div><h4>Always Fresh</h4><p>New designers and styles every season, no commitment.</p></div>
+      <div class="why-card"><div class="why-icon">✓</div><h4>Fully Insured</h4><p>Every rental is covered — rent with total peace of mind.</p></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section>
+    <div class="section-topline" style="flex-direction:column; text-align:center;"><div class="eyebrow">Simple by design</div><h2>How It Works</h2></div>
+    <div class="how-grid">
+      <div class="how-step"><div class="how-num">01</div><h4>Browse &amp; Select</h4><p>Explore designer bags by occasion, brand, or destination.</p></div>
+      <div class="how-step"><div class="how-num">02</div><h4>Pick Your Dates</h4><p>Choose rental dates on the live availability calendar.</p></div>
+      <div class="how-step"><div class="how-num">03</div><h4>Get It Delivered</h4><p>We deliver, insured and inspected, right to your door.</p></div>
+      <div class="how-step"><div class="how-num">04</div><h4>Return, Deposit Back</h4><p>Free pickup at the end of your rental; deposit refunded.</p></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <div class="section-topline" style="flex-direction:column; text-align:center;"><div class="eyebrow">From our customers</div><h2>Customer Testimonials</h2></div>
+    <div class="testi-grid">
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">Rented a Prada tote for my sister's wedding — arrived spotless, felt genuinely luxurious for the weekend.</p><div class="testi-person"><div class="testi-avatar"><img src="https://picsum.photos/id/64/80/80" alt="Ananya R."></div><div><div class="testi-name">Ananya R.</div><div class="testi-loc">Bengaluru</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">The cabin bag saved my Dubai trip. Delivery was on time and the deposit refund was instant.</p><div class="testi-person"><div class="testi-avatar"><img src="https://picsum.photos/id/65/80/80" alt="Rohan K."></div><div><div class="testi-name">Rohan K.</div><div class="testi-loc">Mumbai</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★☆</div><p class="testi-quote">Great range of designer options at a fraction of retail. Booking calendar made planning effortless.</p><div class="testi-person"><div class="testi-avatar"><img src="https://picsum.photos/id/91/80/80" alt="Meera D."></div><div><div class="testi-name">Meera D.</div><div class="testi-loc">Delhi</div></div></div></div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM GALLERY -->
+  <section>
+    <div class="section-topline"><div><div class="eyebrow">@bagsonrent</div><h2>Instagram Gallery</h2></div></div>
+    <div class="insta-grid">
+      <div class="insta-tile"><img src="https://picsum.photos/id/103/200/200"></div>
+      <div class="insta-tile"><img src="https://picsum.photos/id/104/200/200"></div>
+      <div class="insta-tile"><img src="https://picsum.photos/id/106/200/200"></div>
+      <div class="insta-tile"><img src="https://picsum.photos/id/110/200/200"></div>
+      <div class="insta-tile"><img src="https://picsum.photos/id/111/200/200"></div>
+      <div class="insta-tile"><img src="https://picsum.photos/id/112/200/200"></div>
+    </div>
+  </section>
+
+  <!-- PARTNER BRANDS -->
+  <section>
+    <div class="eyebrow" style="text-align:center;">Trusted by travelers who carry</div>
+    <div class="partner-strip">
+      <span class="partner-mark">PRADA*</span><span class="partner-mark">COACH*</span><span class="partner-mark">TUMI*</span><span class="partner-mark">FOSSIL*</span><span class="partner-mark">M.KORS*</span>
+    </div>
+    <p style="text-align:center; font-family:var(--font-mono); font-size:10.5px; color:var(--color-ink-300); margin-top:12px;">*Placeholder wordmarks — replace with licensed brand logos before production</p>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section>
+    <div class="newsletter">
+      <div><h3>Get first access to new arrivals</h3><p>Designer drops, seasonal edits, and members-only rental prices.</p></div>
+      <div class="newsletter-form"><input type="email" placeholder="you@email.com"><button>Subscribe</button></div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col"><div class="logo" style="color:#fff;">Bags<span style="color:var(--color-secondary-500);">On</span>Rent</div><p style="font-size:12.5px; margin-top:10px; max-width:220px;">Premium bag &amp; travel gear rentals across India.</p></div>
+      <div class="footer-col"><h4>Shop</h4><a href="#">Women's Bags</a><a href="#">Men's Bags</a><a href="#">Travel</a><a href="#">Designers</a></div>
+      <div class="footer-col"><h4>Support</h4><a href="#">Contact Us</a><a href="#">FAQs</a><a href="#">Track Order</a><a href="#">Locations</a></div>
+      <div class="footer-col"><h4>Policies</h4><a href="#">Rental Policy</a><a href="#">Cancellation</a><a href="#">Privacy</a><a href="#">Terms</a></div>
+      <div class="footer-col"><h4>Follow</h4><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">WhatsApp</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Bags On Rent</span><span>Made for travelers, worn by everyone</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
